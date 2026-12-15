@@ -1,17 +1,24 @@
 ---
-import Base from '../layouts/Base.astro';
-import Contact from '../components/Contact.astro';
-import { site } from '../data/site';
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import { site } from "../data/site";
 
 // Remplace chaque [À compléter] par tes informations.
-const updated = '15 décembre 2026';
+const updated = "15 décembre 2026";
 ---
 
-<Base title={`Mentions légales — ${site.name}`} description="Mentions légales du site.">
+<Base
+  title={`Mentions légales — ${site.name}`}
+  description="Mentions légales du site."
+>
   <article class="legal">
     <header class="legal__head">
-      <a href="/" class="label link-line">← Accueil</a>
-      <h1 class="legal__title" data-split data-split-delay="intro">Mentions légales</h1>
+      <a href="/" class="label link-line">
+        ← Accueil
+      </a>
+      <h1 class="legal__title" data-split data-split-delay="intro">
+        Mentions légales
+      </h1>
       <p class="label legal__date">Dernière mise à jour : {updated}</p>
     </header>
 
@@ -19,10 +26,13 @@ const updated = '15 décembre 2026';
       <section>
         <h2 class="label">01. Éditeur du site</h2>
         <p>
-          Ce site est édité par {site.name}, à titre personnel.<br />
-          Adresse : [À compléter]<br />
-          Email : <a href={`mailto:${site.email}`} class="link-line">{site.email}</a><br />
-          SIRET : [À compléter si tu as un statut d'entrepreneur, sinon supprime la ligne]
+          Ce site est édité par {site.name}, à titre personnel.
+          <br />
+          Email :{" "}
+          <a href={`mailto:${site.email}`} class="link-line">
+            {site.email}
+          </a>
+          <br />
         </p>
         <p>Directeur de la publication : {site.name}.</p>
       </section>
@@ -30,26 +40,30 @@ const updated = '15 décembre 2026';
       <section>
         <h2 class="label">02. Hébergement</h2>
         <p>
-          [Nom de l'hébergeur, par exemple Netlify, Vercel ou Cloudflare]<br />
-          [Adresse postale de l'hébergeur]<br />
-          [Site web ou téléphone de l'hébergeur]
+          Cloudflare, Inc.
+          <br />
+          101 Townsend St., San Francisco, California 94107, USA
+          <br />
+          https://www.cloudflare.com/
         </p>
       </section>
 
       <section>
         <h2 class="label">03. Propriété intellectuelle</h2>
         <p>
-          Les textes, visuels et projets présentés sur ce site sont la propriété de {site.name} ou de leurs auteurs
-          respectifs. Toute reproduction, même partielle, nécessite une autorisation préalable.
+          Les textes, visuels et projets présentés sur ce site sont la propriété
+          de {site.name} ou de leurs auteurs respectifs. Toute reproduction,
+          même partielle, nécessite une autorisation préalable.
         </p>
       </section>
 
       <section>
         <h2 class="label">04. Données personnelles</h2>
         <p>
-          Ce site ne collecte aucune donnée personnelle. Si tu m'écris par email, ton adresse et ton message ne
-          servent qu'à te répondre et ne sont jamais transmis à des tiers. Tu peux demander leur suppression à tout
-          moment à l'adresse ci-dessus.
+          Ce site ne collecte aucune donnée personnelle. Si tu m'écris par
+          email, ton adresse et ton message ne servent qu'à te répondre et ne
+          sont jamais transmis à des tiers. Tu peux demander leur suppression à
+          tout moment à l'adresse ci-dessus.
         </p>
       </section>
 

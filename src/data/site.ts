@@ -13,7 +13,7 @@ export const site = {
   year: 2026,
 
   hero: {
-    greeting: 'Salut !',
+    greeting: 'Hello World !',
     // Ligne 1 : prend toute la largeur. Ligne 2 : plus courte, calée à droite.
     lines: ['Aimeric Marchau', 'Développeur.'],
     // Mets ta photo dans public/images/ puis renseigne son chemin ici,
@@ -25,7 +25,7 @@ export const site = {
   // Dans les valeurs, \n force un retour à la ligne
   info: [
     { label: 'Expertise', value: 'Développement fullstack, intégration soignée & UX' },
-    { label: 'Expérience', value: '4 ans' },
+    { label: 'Expérience', value: '+4 ans' },
     { label: 'Basé à', value: 'Bordeaux et alentours,\nou en remote' },
     { label: 'Recherche', value: 'CDI dès que possible' },
   ],
