@@ -127,7 +127,8 @@ function mediaTravel() {
   const wrap = q('[data-intro]');
   const media = q('[data-hero-media]');
   const slot = q('[data-media-slot]');
-  if (!wrap || !media || !slot) return;
+  const hero = q('[data-hero]');
+  if (!wrap || !media || !slot || !hero) return;
 
   // Position de départ : celle définie en CSS (variables --media-left / --media-width)
   const start = () => {
@@ -138,7 +139,8 @@ function mediaTravel() {
       top,
       left: (width * parseFloat(css.getPropertyValue('--media-left'))) / 100,
       width: (width * parseFloat(css.getPropertyValue('--media-width'))) / 100,
-      height: window.innerHeight - top,
+      // Suit la hauteur réelle du hero (plafonnée en CSS via --screen-h)
+      height: hero.offsetHeight - top,
     };
   };
   // Arrivée : l'emplacement vide de la section Infos

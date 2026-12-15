@@ -45,7 +45,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   }
   .work__head {
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-columns: 1fr auto;
     align-items: end;
     gap: var(--pad);
     margin-bottom: clamp(40px, 8vh, 96px);
@@ -55,6 +55,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     font-weight: 500;
     line-height: 0.95;
     letter-spacing: -0.035em;
+    text-align: right;
   }
   .work__list {
     list-style: none;
@@ -109,8 +110,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     top: 0;
     left: 0;
     z-index: 20;
-    width: clamp(240px, 24vw, 400px);
-    aspect-ratio: 4 / 5;
+    width: clamp(320px, 34vw, 560px);
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     pointer-events: none;
     border-radius: 6px;
@@ -156,6 +157,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     .work__title {
       grid-column: 1 / -1;
       grid-row: 1;
+      text-align: left;
     }
   }
 </style>

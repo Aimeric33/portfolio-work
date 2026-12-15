@@ -15,10 +15,10 @@ export const site = {
   hero: {
     greeting: 'Salut !',
     // Ligne 1 : prend toute la largeur. Ligne 2 : plus courte, calée à droite.
-    lines: ['Aimeric Marchau', 'Fullstack.'],
+    lines: ['Aimeric Marchau', 'Développeur.'],
     // Mets ta photo dans public/images/ puis renseigne son chemin ici,
     // par exemple '/images/portrait.jpg'. Sans image, un fond provisoire s'affiche.
-    image: undefined as string | undefined,
+    image: '/images/portrait.webp' as string | undefined,
     imageAlt: 'Portrait d’Aimeric Marchau',
   },
 

@@ -3,12 +3,13 @@ import { site } from '../data/site';
 ---
 
 <section class="info" id="infos">
-  <span class="label info__head">01. Infos</span>
-
   <!-- Emplacement vide : la photo du hero vient s'y poser au scroll -->
   <div class="info__slot" data-media-slot aria-hidden="true"></div>
 
+  <!-- Reprend les colonnes de la section (subgrid) : le libellé à gauche
+       s'aligne ainsi sur le premier filet de la liste à droite -->
   <div class="info__side">
+    <span class="label info__head">01. Infos</span>
     <dl class="info__list">
       {
         site.info.map((item) => (
@@ -41,22 +42,35 @@ import { site } from '../data/site';
     min-height: 100svh;
     padding: clamp(80px, 12vh, 140px) var(--pad);
   }
-  .info__head {
-    align-self: start;
-  }
   .info__slot {
+    grid-column: 2;
+    grid-row: 1;
     aspect-ratio: 5 / 7;
     border-radius: 8px;
   }
   .info__side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 48px;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 48px;
+  }
+  .info__head {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    /* Le haut du texte touche le filet au-dessus de « Services » */
+    margin-top: -0.35em;
   }
   .info__list {
-    width: 100%;
+    grid-column: 3;
+    grid-row: 1;
     margin: 0;
+  }
+  .info__cta {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: start;
   }
   .info__row {
     display: flex;
@@ -92,8 +106,24 @@ import { site } from '../data/site';
       row-gap: 40px;
     }
     .info__slot {
+      grid-column: 1;
+      grid-row: auto;
       width: 78%;
       justify-self: center;
+    }
+    /* Mobile : libellé, photo, liste puis bouton, les uns sous les autres */
+    .info__side {
+      display: contents;
+    }
+    .info__head,
+    .info__list,
+    .info__cta {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .info__head {
+      order: -1;
+      margin-top: 0;
     }
     :global(html.reduced) .info__slot {
       display: none;

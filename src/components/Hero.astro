@@ -38,14 +38,13 @@ const { greeting, lines } = site.hero;
   .hero {
     position: relative;
     z-index: 1;
-    min-height: 100svh;
+    min-height: var(--screen-h);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     padding: calc(var(--header-h) + 16px) var(--pad) var(--pad);
     overflow: hidden;
-    color: var(--on-dark);
-  }
+    color: var(--on-dark);  }
 
   /* ---- Ligne du haut : salut / étoile / accroche ---- */
   .hero__top {
