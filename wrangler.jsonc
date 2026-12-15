@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Nom du Worker (donne l'URL portfolio.<ton-sous-domaine>.workers.dev)
+  "name": "portfolio",
+  "compatibility_date": "2026-12-15",
+  // Site 100 % statique : le Worker sert simplement le dossier dist/
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // Pour un domaine perso, décommente et adapte :
+  // "routes": [{ "pattern": "mondomaine.fr", "custom_domain": true }]
+}

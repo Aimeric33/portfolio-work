@@ -8,6 +8,18 @@ npm run dev      # http://localhost:4321
 npm run build    # site statique dans dist/
 ```
 
+## Déployer (Cloudflare Workers)
+
+Le site est servi comme assets statiques par un Worker (config dans `wrangler.jsonc`).
+
+```bash
+npx wrangler login   # une seule fois
+npm run deploy       # build + mise en ligne
+```
+
+Pense à mettre ton vrai domaine dans `site` (`astro.config.mjs`) et, pour un
+domaine perso, à décommenter `routes` dans `wrangler.jsonc`.
+
 ## Où modifier quoi
 
 | Quoi | Fichier |

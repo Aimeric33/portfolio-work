@@ -9,3 +9,4 @@ dist/
 
 # Réglages locaux de Claude Code
 .claude/settings.local.json
+.wrangler/
