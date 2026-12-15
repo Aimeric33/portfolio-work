@@ -5,11 +5,11 @@ export const site = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: 'Designer & développeur créatif',
+  role: 'Développeur front-end à l’œil design',
   description:
-    "Portfolio d'Aimeric Marchau, designer et développeur créatif : identités, sites web et expériences animées.",
-  tagline: 'Je conçois des marques et des sites qui ne passent pas inaperçus.',
-  location: 'France',
+    "Portfolio d'Aimeric Marchau, développeur front-end : des sites au code soigné, pensés avec un œil design et construits pour ceux qui les utilisent.",
+  tagline: 'Développeur web fullstack, attentif à chaque détail, du pixel à la base de données.',
+  location: 'Bordeaux',
   year: 2026,
 
   hero: {
@@ -22,22 +22,23 @@ export const site = {
     imageAlt: 'Portrait d’Aimeric Marchau',
   },
 
+  // Dans les valeurs, \n force un retour à la ligne
   info: [
-    { label: 'Services', value: 'Direction artistique, design web & développement créatif' },
-    { label: 'Expérience', value: '5+ ans' },
-    { label: 'Basé à', value: 'France — travaille partout' },
-    { label: 'Disponibilité', value: 'Ouvert aux projets dès janvier', live: true },
+    { label: 'Expertise', value: 'Développement fullstack, intégration soignée & UX' },
+    { label: 'Expérience', value: '4 ans' },
+    { label: 'Basé à', value: 'Bordeaux et alentours,\nou en remote' },
+    { label: 'Recherche', value: 'CDI dès que possible' },
   ],
 
   statement:
-    "Je crée des identités et des sites qui donnent envie de s'arrêter. Du premier croquis à la dernière ligne de code, chaque détail sert une idée claire : rendre ta marque impossible à oublier.",
+    "Un beau site qui rame ou qui perd ses visiteurs ne sert à rien. J'écris un code propre et durable, avec un œil de designer, pour que chaque interaction soit simple, fluide et agréable.",
   about:
-    "Designer et développeur, je travaille avec des marques, des studios et des indépendants qui veulent sortir du lot. Je m'occupe de la stratégie visuelle, du design et du développement, pour que l'idée de départ reste intacte jusqu'à la mise en ligne.",
+    "Développeur avec une vraie sensibilité design, je fais le pont entre la maquette et la mise en ligne. Performances, accessibilité, finitions, micro-interactions : je soigne ce qu'on voit autant que ce qu'on ne voit pas, en me mettant toujours à la place des utilisateurs. Je cherche aujourd'hui un CDI dans une équipe qui partage ce souci du détail.",
 
-  email: 'hello@example.com',
+  email: 'marchauaimeric@gmail.com',
   // Laisse vide ('') pour ne pas afficher de téléphone dans le footer.
-  phone: '06 00 00 00 00',
+  phone: '06 49 29 27 79',
   socials: [
-    { label: 'LinkedIn', handle: '@ton-profil', href: 'https://www.linkedin.com/' },
+    { label: 'LinkedIn', handle: '@aimeric-marchau', href: 'https://www.linkedin.com/in/aimeric-marchau/' },
   ],
 };

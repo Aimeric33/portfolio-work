@@ -16,7 +16,6 @@ import { site } from '../data/site';
           <div class="info__row" data-reveal-row>
             <dt class="label info__label">{item.label}</dt>
             <dd>
-              {item.live && <span class="dot" />}
               {item.value}
             </dd>
           </div>
@@ -89,7 +88,10 @@ import { site } from '../data/site';
   }
   dd {
     margin: 0;
+    /* Les valeurs longues passent à la ligne au lieu de s'étirer vers la gauche */
+    max-width: 17em;
     text-align: right;
+    white-space: pre-line;
     font-size: clamp(16px, 1.3vw, 22px);
     font-weight: 500;
     letter-spacing: -0.01em;
