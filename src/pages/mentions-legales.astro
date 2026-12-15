@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+
+// Remplace chaque [À compléter] par tes informations.
+const updated = '15 décembre 2026';
+---
+
+<Base title={`Mentions légales — ${site.name}`} description="Mentions légales du site.">
+  <article class="legal">
+    <header class="legal__head">
+      <a href="/" class="label link-line">← Accueil</a>
+      <h1 class="legal__title" data-split data-split-delay="intro">Mentions légales</h1>
+      <p class="label legal__date">Dernière mise à jour : {updated}</p>
+    </header>
+
+    <div class="legal__body">
+      <section>
+        <h2 class="label">01. Éditeur du site</h2>
+        <p>
+          Ce site est édité par {site.name}, à titre personnel.<br />
+          Adresse : [À compléter]<br />
+          Email : <a href={`mailto:${site.email}`} class="link-line">{site.email}</a><br />
+          SIRET : [À compléter si tu as un statut d'entrepreneur, sinon supprime la ligne]
+        </p>
+        <p>Directeur de la publication : {site.name}.</p>
+      </section>
+
+      <section>
+        <h2 class="label">02. Hébergement</h2>
+        <p>
+          [Nom de l'hébergeur, par exemple Netlify, Vercel ou Cloudflare]<br />
+          [Adresse postale de l'hébergeur]<br />
+          [Site web ou téléphone de l'hébergeur]
+        </p>
+      </section>
+
+      <section>
+        <h2 class="label">03. Propriété intellectuelle</h2>
+        <p>
+          Les textes, visuels et projets présentés sur ce site sont la propriété de {site.name} ou de leurs auteurs
+          respectifs. Toute reproduction, même partielle, nécessite une autorisation préalable.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="label">04. Données personnelles</h2>
+        <p>
+          Ce site ne collecte aucune donnée personnelle. Si tu m'écris par email, ton adresse et ton message ne
+          servent qu'à te répondre et ne sont jamais transmis à des tiers. Tu peux demander leur suppression à tout
+          moment à l'adresse ci-dessus.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="label">05. Cookies</h2>
+        <p>Ce site n'utilise ni cookies ni outil de mesure d'audience.</p>
+      </section>
+    </div>
+  </article>
+  <Contact />
+</Base>
+
+<style>
+  .legal__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(24px, 4vh, 40px);
+    padding: calc(var(--header-h) + 48px) var(--pad) clamp(40px, 6vh, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+  .legal__title {
+    font-size: clamp(48px, 9vw, 180px);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+  .legal__date {
+    color: var(--muted);
+  }
+  .legal__body {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    max-width: 68ch;
+    margin-left: auto;
+    margin-right: var(--pad);
+    padding: clamp(56px, 10vh, 120px) 0;
+    font-size: clamp(16px, 1.15vw, 19px);
+    line-height: 1.55;
+  }
+  .legal__body section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .legal__body h2 {
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .legal__body {
+      margin-inline: var(--pad);
+    }
+  }
+</style>

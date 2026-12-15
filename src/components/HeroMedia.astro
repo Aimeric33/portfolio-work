@@ -1,0 +1,58 @@
+---
+// Photo qui part du hero et vient se poser dans la section Infos au scroll.
+// Elle est placée dans le conteneur .intro (hero + infos) pour pouvoir voyager
+// d'une section à l'autre ; le trajet est animé dans src/scripts/main.ts.
+import { site } from '../data/site';
+const { image, imageAlt } = site.hero;
+---
+
+<div class="media" data-hero-media>
+  <div class="media__inner" data-hero-media-inner>
+    {
+      image ? (
+        <img src={image} alt={imageAlt} fetchpriority="high" />
+      ) : (
+        <div class="media__placeholder" aria-hidden="true">
+          <span class="label">Ta photo ici</span>
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .media {
+    position: absolute;
+    z-index: 0;
+    top: calc(var(--header-h) - 40px);
+    left: var(--media-left);
+    width: var(--media-width);
+    height: calc(100svh - var(--header-h) + 40px);
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+    will-change: top, left, width, height;
+  }
+  .media__inner {
+    position: absolute;
+    inset: 0;
+  }
+  .media__inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media__placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--on-dark-muted);
+    background:
+      radial-gradient(60% 45% at 50% 32%, rgba(255, 255, 255, 0.16), transparent 70%),
+      linear-gradient(180deg, #1d1d1d 0%, #3a3a3a 55%, #5a5a5a 100%);
+  }
+  /* Sans animation, la photo reste dans le hero */
+  :global(html.reduced) .media {
+    border-radius: 8px 8px 0 0;
+  }
+</style>

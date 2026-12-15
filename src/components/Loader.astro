@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader__top">
+    <span class="label">{site.name}</span>
+    <span class="label">Portfolio {site.year}</span>
+  </div>
+  <div class="loader__count"><span data-loader-count>0</span><span class="loader__pct">%</span></div>
+  <div class="loader__bar"><span data-loader-bar></span></div>
+</div>
+
+<style>
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--pad);
+    background: var(--dark);
+    color: var(--on-dark);
+  }
+  :global(html.js:not(.reduced)) .loader {
+    display: flex;
+  }
+  .loader__top {
+    display: flex;
+    justify-content: space-between;
+  }
+  .loader__count {
+    font-size: clamp(96px, 22vw, 360px);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+  }
+  .loader__pct {
+    color: var(--on-dark-muted);
+  }
+  .loader__bar {
+    height: 2px;
+    background: rgba(236, 232, 223, 0.15);
+  }
+  .loader__bar span {
+    display: block;
+    height: 100%;
+    background: var(--on-dark);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+</style>

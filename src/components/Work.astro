@@ -1,0 +1,161 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectVisual from './ProjectVisual.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="work" id="work" data-work>
+  <div class="work__head">
+    <span class="label">03. Projets sélectionnés</span>
+    <h2 class="work__title" data-split>Ce que je fais<br />de mieux</h2>
+  </div>
+
+  <ul class="work__list">
+    {
+      projects.map((p, i) => (
+        <li class="work__item" data-work-item data-index={i}>
+          <a href={`/work/${p.id}/`} class="work__link" data-cursor="Voir">
+            <span class="work__name">{p.data.title}</span>
+            <span class="work__cat"><span class="chip">{p.data.category}</span></span>
+            <span class="label work__year">{p.data.year}</span>
+            <ProjectVisual class="work__thumb" title={p.data.title} colors={p.data.colors} cover={p.data.cover} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Aperçu qui suit la souris (desktop uniquement) -->
+  <div class="work__preview" data-work-preview aria-hidden="true">
+    <div class="work__preview-track" data-work-track>
+      {
+        projects.map((p) => (
+          <ProjectVisual class="work__preview-item" title={p.data.title} colors={p.data.colors} cover={p.data.cover} />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    position: relative;
+    padding: clamp(80px, 14vh, 160px) var(--pad);
+  }
+  .work__head {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: end;
+    gap: var(--pad);
+    margin-bottom: clamp(40px, 8vh, 96px);
+  }
+  .work__title {
+    font-size: clamp(40px, 6vw, 110px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  .work__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .work__item {
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  .work__link {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 220px 60px;
+    align-items: center;
+    gap: var(--pad);
+    padding: clamp(18px, 2.6vw, 34px) 0;
+    transition:
+      color 0.4s,
+      padding 0.5s var(--ease-out);
+  }
+  .work__name {
+    font-size: clamp(30px, 4.6vw, 84px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .work__year {
+    text-align: right;
+  }
+  .work__link :global(.work__thumb) {
+    display: none;
+  }
+
+  /* Survol : les autres projets s'estompent, le projet survolé se décale */
+  @media (hover: hover) {
+    .work__list:hover .work__link {
+      color: rgba(22, 22, 22, 0.25);
+    }
+    .work__list .work__link:hover {
+      color: var(--ink);
+    }
+    .work__link:hover .work__name {
+      transform: translateX(24px);
+    }
+  }
+
+  .work__preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: clamp(240px, 24vw, 400px);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: 6px;
+    opacity: 0;
+  }
+  .work__preview-track {
+    height: 100%;
+  }
+  :global(.work__preview-item) {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (hover: none), (max-width: 860px) {
+    .work__preview {
+      display: none;
+    }
+    .work__link {
+      grid-template-columns: 1fr auto;
+      row-gap: 12px;
+    }
+    .work__name {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .work__cat {
+      grid-row: 1;
+    }
+    .work__year {
+      grid-row: 1;
+    }
+    :global(.work__thumb) {
+      display: grid !important;
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 10;
+      border-radius: 4px;
+    }
+  }
+  @media (max-width: 860px) {
+    .work__head {
+      grid-template-columns: 1fr 1fr;
+    }
+    .work__title {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
+</style>

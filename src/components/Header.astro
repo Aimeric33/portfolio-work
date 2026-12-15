@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+---
+
+<!-- Même disposition que l'écran de chargement : nom à gauche, année à droite -->
+<header class="header" data-header>
+  <a href="/" class="label link-line" aria-label={`${site.name}, accueil`}>{site.name}</a>
+  <span class="label">Portfolio {site.year}</span>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: var(--header-h);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: var(--pad);
+    mix-blend-mode: difference;
+    color: #eeebea;
+  }
+</style>

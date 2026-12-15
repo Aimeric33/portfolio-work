@@ -1,0 +1,62 @@
+---
+// Visuel d'un projet : la vraie image si `cover` est renseigné,
+// sinon un dégradé provisoire aux couleurs du projet.
+interface Props {
+  title: string;
+  colors: [string, string];
+  cover?: string;
+  class?: string;
+}
+const { title, colors, cover, class: className } = Astro.props;
+const initials = title
+  .split(' ')
+  .map((w) => w[0])
+  .join('')
+  .slice(0, 2);
+---
+
+<div class:list={['visual', !cover && 'visual--placeholder', className]} style={`--c1:${colors[0]};--c2:${colors[1]}`}>
+  {
+    cover ? (
+      <img src={cover} alt={title} loading="lazy" />
+    ) : (
+      <span class="visual__mark" aria-hidden="true">
+        {initials}
+      </span>
+    )
+  }
+</div>
+
+<style>
+  .visual {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 25% 20%, var(--c1), transparent 60%),
+      radial-gradient(circle at 80% 90%, var(--c2), transparent 65%),
+      linear-gradient(135deg, var(--c1), var(--c2));
+    display: grid;
+    place-items: center;
+  }
+  .visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .visual__mark {
+    font-size: 28cqi;
+    font-weight: 500;
+    letter-spacing: -0.07em;
+    color: rgba(255, 255, 255, 0.7);
+    mix-blend-mode: overlay;
+  }
+  .visual {
+    container-type: inline-size;
+  }
+  /* Les visuels provisoires restent en noir et blanc, comme le CV */
+  .visual--placeholder {
+    filter: grayscale(1) contrast(1.1);
+  }
+</style>

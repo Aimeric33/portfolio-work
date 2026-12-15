@@ -1,0 +1,167 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+---
+
+<Base title={`${d.title} — ${site.name}`} description={d.summary}>
+  <article class="project">
+    <header class="project__head">
+      <a href="/#work" class="label link-line project__back">← Tous les projets</a>
+      <h1 class="project__title" data-split data-split-delay="intro">{d.title}</h1>
+      <dl class="project__meta">
+        <div><dt class="label muted">Catégorie</dt><dd>{d.category}</dd></div>
+        <div><dt class="label muted">Année</dt><dd>{d.year}</dd></div>
+        <div>
+          <dt class="label muted">Site</dt>
+          <dd>
+            {
+              d.url ? (
+                <a href={d.url} class="link-line" target="_blank" rel="noopener" data-cursor>
+                  {d.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗
+                </a>
+              ) : (
+                <span class="muted">Bientôt en ligne</span>
+              )
+            }
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="project__cover" data-cover>
+      <div class="project__cover-inner" data-cover-inner>
+        <ProjectVisual class="project__visual" title={d.title} colors={d.colors} cover={d.cover} />
+      </div>
+    </div>
+
+    <div class="project__body">
+      <p class="project__summary" data-split>{d.summary}</p>
+      <div class="project__content">
+        <Content />
+      </div>
+    </div>
+
+    <a href={`/work/${next.id}/`} class="project__next" data-cursor="Suivant">
+      <span class="label">Projet suivant</span>
+      <span class="project__next-title">{next.data.title} →</span>
+    </a>
+  </article>
+  <Contact />
+</Base>
+
+<style>
+  .project__head {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 4vh, 48px);
+    padding: calc(var(--header-h) + 48px) var(--pad) clamp(40px, 6vh, 72px);
+  }
+  .project__back {
+    align-self: flex-start;
+  }
+  .project__title {
+    font-size: clamp(64px, 13vw, 260px);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .project__meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--pad);
+    margin: 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .project__meta dd {
+    margin: 6px 0 0;
+    font-weight: 500;
+  }
+  .project__cover {
+    margin-inline: var(--pad);
+    height: 80vh;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .project__cover-inner {
+    height: 120%;
+    margin-top: -10%;
+  }
+  :global(.project__visual) {
+    width: 100%;
+    height: 100%;
+  }
+  .project__body {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--pad);
+    row-gap: 48px;
+    padding: clamp(80px, 14vh, 160px) var(--pad);
+  }
+  .project__summary {
+    grid-column: 1 / span 6;
+    font-size: clamp(28px, 3.2vw, 56px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .project__content {
+    grid-column: 8 / -1;
+    font-size: clamp(17px, 1.2vw, 20px);
+  }
+  .project__content :global(h2) {
+    margin: 2em 0 0.6em;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .project__content :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .project__next {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(60px, 10vh, 120px) var(--pad);
+    border-top: 1px solid var(--line);
+  }
+  .project__next-title {
+    font-size: clamp(40px, 7vw, 140px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    transition: color 0.3s;
+  }
+  .project__next:hover .project__next-title {
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .project__meta {
+      grid-template-columns: 1fr;
+    }
+    .project__summary,
+    .project__content {
+      grid-column: 1 / -1;
+    }
+    .project__cover {
+      height: 56vh;
+    }
+  }
+</style>

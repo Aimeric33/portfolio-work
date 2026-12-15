@@ -1,0 +1,178 @@
+---
+import { site } from '../data/site';
+const [first, second] = site.hero.lines;
+const tel = site.phone.replace(/[^\d+]/g, '');
+---
+
+<footer class="contact" id="contact">
+  <div class="contact__card">
+    <div class="contact__top">
+      <span class="label">{site.name}</span>
+      <span class="label">Portfolio {site.year}</span>
+    </div>
+
+    <div class="contact__info">
+      <dl class="contact__col">
+        {
+          site.phone && (
+            <div class="contact__item" data-reveal-row>
+              <dt class="label contact__key">Téléphone</dt>
+              <dd>
+                <a href={`tel:${tel}`} class="link-line">{site.phone}</a>
+              </dd>
+            </div>
+          )
+        }
+        <div class="contact__item" data-reveal-row>
+          <dt class="label contact__key">Mail</dt>
+          <dd>
+            <a href={`mailto:${site.email}`} class="link-line" data-cursor>{site.email}</a>
+          </dd>
+        </div>
+      </dl>
+
+      <dl class="contact__col contact__col--right">
+        {
+          site.socials.map((s) => (
+            <div class="contact__item" data-reveal-row>
+              <dt class="label contact__key">{s.label}</dt>
+              <dd>
+                <a href={s.href} class="link-line" target="_blank" rel="noopener">
+                  {s.handle}
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <span class="contact__rule" data-footer-rule></span>
+
+    <!-- Nom géant qui défile en boucle (deux copies pour un raccord invisible) -->
+    <div class="contact__marquee" aria-hidden="true">
+      <div class="contact__track" data-marquee>
+        {
+          [0, 1].map(() => (
+            <span class="contact__words">
+              <span>{first}</span>
+              <span class="contact__muted">{second}</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="contact__bottom">
+    <a href="/mentions-legales/" class="label link-line">Mentions légales</a>
+    <button class="label link-line" data-to-top>Haut de page ↑</button>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    padding: var(--pad) var(--pad) 0;
+    background: var(--bg);
+  }
+
+  .contact__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 2 * var(--pad) - 48px);
+    padding: clamp(24px, 3vw, 48px) clamp(20px, 2.4vw, 40px) clamp(32px, 5vh, 72px);
+    overflow: hidden;
+    border-radius: 16px;
+    color: var(--on-dark);
+    background:
+      radial-gradient(70% 90% at 0% 100%, rgba(255, 255, 255, 0.2), transparent 65%),
+      radial-gradient(40% 50% at 100% 0%, rgba(255, 255, 255, 0.05), transparent 70%),
+      #0c0c0c;
+  }
+
+  .contact__top {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .contact__info {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--pad);
+    margin-top: clamp(64px, 14vh, 140px);
+    padding-bottom: clamp(24px, 3vh, 32px);
+  }
+  .contact__col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0;
+  }
+  .contact__col--right {
+    text-align: right;
+  }
+  .contact__key {
+    color: var(--on-dark-muted);
+    margin-bottom: 6px;
+  }
+  .contact__item dd {
+    margin: 0;
+    font-size: clamp(16px, 1.3vw, 22px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .contact__rule {
+    display: block;
+    height: 1px;
+    background: rgba(242, 240, 239, 0.22);
+    transform-origin: left;
+  }
+
+  /* ---- Nom géant ---- */
+  .contact__marquee {
+    margin-top: auto;
+    padding-top: clamp(48px, 10vh, 120px);
+    /* Le texte déborde des bords de la carte, comme sur la référence */
+    margin-inline: calc(-1 * clamp(20px, 2.4vw, 40px));
+    overflow: hidden;
+  }
+  .contact__track {
+    display: flex;
+    width: max-content;
+  }
+  .contact__words {
+    display: flex;
+    gap: 0.25em;
+    padding-right: 0.25em;
+    font-size: clamp(88px, 15vw, 300px);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .contact__muted {
+    color: var(--on-dark-muted);
+  }
+
+  .contact__bottom {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+
+  @media (max-width: 700px) {
+    .contact__info {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact__col--right {
+      text-align: left;
+    }
+    .contact__card {
+      min-height: 0;
+    }
+  }
+</style>

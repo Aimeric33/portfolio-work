@@ -1,0 +1,220 @@
+/* Direction visuelle reprise du CV : monochrome, gris chaud, blocs noirs en dégradé.
+   Change ces variables pour changer tout le site. */
+
+/* Polices variables locales (public/fonts) */
+@font-face {
+  font-family: 'BDO Grotesk';
+  src: url('/fonts/BDOGrotesk-VF.ttf') format('truetype');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono%5Bwght%5D.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --bg: #eeebea;
+  --bg-alt: #e4e1e0;
+  --ink: #161616;
+  --muted: #75716f;
+  --line: rgba(22, 22, 22, 0.16);
+  --chip: #d8d5d4;
+  --on-dark: #f2f0ef;
+  --on-dark-muted: #9b9897;
+  --dark: linear-gradient(105deg, #0b0b0b 0%, #181818 50%, #3d3d3d 100%);
+
+  --font-display: 'BDO Grotesk', 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --pad: clamp(16px, 2.4vw, 40px);
+  /* Position de la photo dans le hero */
+  --media-left: 25%;
+  --media-width: 35%;
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --media-left: 18%;
+    --media-width: 64%;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.05vw, 18px);
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Petits libellés en mono, utilisés partout */
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Pastille grise, comme les compétences du CV */
+.chip {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+/* Bouton clair façon "Recrutez-moi →" */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: background 0.3s, color 0.3s;
+}
+.btn--light {
+  background: var(--on-dark);
+  color: var(--ink);
+}
+
+/* Lien souligné qui se redessine au survol */
+.link-line {
+  position: relative;
+  display: inline-block;
+}
+.link-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+.link-line:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Pastille "disponible" qui pulse */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 8px;
+  vertical-align: 1px;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Masque utilisé par les révélations de texte (créé par SplitText) */
+.line-mask {
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Le texte à animer reste caché jusqu'à ce que JS le prenne en charge,
+   pour éviter un flash avant l'animation. Sans JS, tout reste visible. */
+html.js:not(.reduced) [data-split],
+html.js:not(.reduced) [data-hero-name] {
+  visibility: hidden;
+}
+html.js .is-split {
+  visibility: visible !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

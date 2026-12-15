@@ -1,0 +1,109 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="info" id="infos">
+  <span class="label info__head">01. Infos</span>
+
+  <!-- Emplacement vide : la photo du hero vient s'y poser au scroll -->
+  <div class="info__slot" data-media-slot aria-hidden="true"></div>
+
+  <div class="info__side">
+    <dl class="info__list">
+      {
+        site.info.map((item) => (
+          <div class="info__row" data-reveal-row>
+            <dt class="label info__label">{item.label}</dt>
+            <dd>
+              {item.live && <span class="dot" />}
+              {item.value}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <a href="#work" class="btn btn--light info__cta" data-magnetic data-cursor>
+      Voir les projets <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .info {
+    --gap: 32px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    /* Colonne 2 alignée sur la photo du hero (25 % de la largeur) */
+    grid-template-columns: calc(25vw - var(--pad) - var(--gap)) 30vw 1fr;
+    column-gap: var(--gap);
+    align-items: center;
+    min-height: 100svh;
+    padding: clamp(80px, 12vh, 140px) var(--pad);
+  }
+  .info__head {
+    align-self: start;
+  }
+  .info__slot {
+    aspect-ratio: 5 / 7;
+    border-radius: 8px;
+  }
+  .info__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+  }
+  .info__list {
+    width: 100%;
+    margin: 0;
+  }
+  .info__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--pad);
+    padding: 22px 0;
+    border-top: 1px solid rgba(242, 240, 239, 0.18);
+  }
+  .info__row:last-child {
+    border-bottom: 1px solid rgba(242, 240, 239, 0.18);
+  }
+  .info__label {
+    color: var(--on-dark-muted);
+    flex-shrink: 0;
+  }
+  dd {
+    margin: 0;
+    text-align: right;
+    font-size: clamp(16px, 1.3vw, 22px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* Sans animation, la photo reste dans le hero : l'emplacement disparaît */
+  :global(html.reduced) .info__slot {
+    visibility: hidden;
+  }
+
+  @media (max-width: 860px) {
+    .info {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+    }
+    .info__slot {
+      width: 78%;
+      justify-self: center;
+    }
+    :global(html.reduced) .info__slot {
+      display: none;
+    }
+    .info__row {
+      flex-direction: column;
+      gap: 6px;
+    }
+    dd {
+      text-align: left;
+    }
+  }
+</style>

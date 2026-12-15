@@ -1,0 +1,52 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="about" id="about">
+  <span class="label about__label">02. À propos</span>
+  <p class="about__statement" data-scrub-words>{site.statement}</p>
+  <div class="about__side">
+    <p class="about__text" data-split>{site.about}</p>
+    <a href="#contact" class="btn about__cta" data-magnetic data-cursor>
+      Travaillons ensemble <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--pad);
+    row-gap: clamp(40px, 8vh, 96px);
+    padding: clamp(80px, 14vh, 160px) var(--pad);
+    border-top: 1px solid var(--line);
+  }
+  .about__label {
+    grid-column: 1 / -1;
+  }
+  .about__statement {
+    grid-column: 1 / -1;
+    font-size: clamp(32px, 5.2vw, 96px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .about__side {
+    grid-column: 7 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .about__text {
+    font-size: clamp(17px, 1.3vw, 22px);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .about__side {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

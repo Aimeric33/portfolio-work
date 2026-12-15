@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import HeroMedia from '../components/HeroMedia.astro';
+import Info from '../components/Info.astro';
+import About from '../components/About.astro';
+import Work from '../components/Work.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Base>
+  <!-- Hero + Infos partagent la photo qui voyage de l'un à l'autre -->
+  <div class="intro" data-intro>
+    <HeroMedia />
+    <Hero />
+    <Info />
+  </div>
+  <About />
+  <Work />
+  <Contact />
+</Base>
+
+<style>
+  .intro {
+    position: relative;
+    background: #0c0c0c;
+    color: var(--on-dark);
+  }
+</style>

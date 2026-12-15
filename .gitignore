@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+
+# Métadonnées Windows créées en copiant vers WSL
+*:Zone.Identifier
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json

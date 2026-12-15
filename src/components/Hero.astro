@@ -1,0 +1,142 @@
+---
+import { site } from '../data/site';
+const { greeting, lines } = site.hero;
+---
+
+<section class="hero" data-hero>
+  <div class="hero__top">
+    <p class="label hero__greeting" data-hero-fade>{greeting}</p>
+    <svg class="hero__star" data-hero-star viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M60.4 1.1 L51.8 47.4 L71.8 35.8 L53.1 49.4 L93.0 59.1 L52.6 51.8 L64.2 71.8 L50.6 53.1 L39.6 98.9 L48.2 52.6 L28.2 64.2 L46.9 50.6 L7.0 40.9 L47.4 48.2 L35.8 28.2 L49.4 46.9 Z" />
+    </svg>
+    <p class="hero__tagline" data-split data-split-delay="intro">{site.tagline}</p>
+  </div>
+
+  <span class="hero__rule" data-hero-rule></span>
+
+  <h1 class="hero__name" data-hero-name data-fit aria-label={lines.join(' ')}>
+    <span class="hero__line hero__line--first" data-hero-line>
+      {
+        lines[0].split(' ').map((word, i) => (
+          <>
+            {i > 0 && ' '}
+            <span class="hero__word">{word}</span>
+          </>
+        ))
+      }
+    </span>
+    <span class="hero__line hero__line--second" data-hero-line>{lines[1]}</span>
+  </h1>
+
+  <div class="hero__bottom">
+    <span class="label hero__muted" data-hero-fade>(Scroll)</span>
+    <a href="#work" class="label link-line" data-cursor data-hero-fade>Voir les projets ↓</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--header-h) + 16px) var(--pad) var(--pad);
+    overflow: hidden;
+    color: var(--on-dark);
+  }
+
+  /* ---- Ligne du haut : salut / étoile / accroche ---- */
+  .hero__top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--pad);
+    padding-bottom: clamp(24px, 5vh, 56px);
+  }
+  .hero__greeting {
+    font-size: 14px;
+  }
+  .hero__star {
+    position: absolute;
+    top: -16px;
+    left: calc(var(--media-left) + var(--media-width) - var(--pad) + 8px);
+    width: clamp(40px, 4.5vw, 72px);
+    fill: var(--on-dark);
+  }
+  .hero__tagline {
+    max-width: 30ch;
+    font-size: clamp(16px, 1.35vw, 22px);
+    line-height: 1.35;
+    color: var(--on-dark);
+  }
+
+  .hero__rule {
+    display: block;
+    height: 1px;
+    background: rgba(242, 240, 239, 0.22);
+    transform-origin: left;
+  }
+
+  /* ---- Nom géant ---- */
+  .hero__name {
+    display: flex;
+    flex-direction: column;
+    margin-top: clamp(16px, 3vh, 40px);
+    /* Valeur de secours : le script ajuste la taille pour remplir la largeur */
+    font-size: clamp(56px, 10.5vw, 260px);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .hero__line {
+    display: block;
+    width: max-content;
+    white-space: nowrap;
+    /* Sert de masque : les lettres montent depuis le bas */
+    overflow: hidden;
+    padding-top: 0.04em;
+    margin-left: -0.04em;
+  }
+  .hero__line--second {
+    align-self: flex-end;
+    margin: 0 -0.02em 0 0;
+    color: var(--on-dark-muted);
+  }
+
+  .hero__bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: clamp(20px, 4vh, 40px);
+  }
+  .hero__muted {
+    color: var(--on-dark-muted);
+  }
+
+  @media (max-width: 860px) {
+    .hero__top {
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero__star {
+      top: auto;
+      bottom: 12px;
+      left: auto;
+      right: 0;
+      width: 36px;
+    }
+    .hero__tagline {
+      max-width: 24ch;
+    }
+  }
+
+  /* Mobile : le nom passe sur trois lignes (un mot par ligne) */
+  @media (max-width: 700px) {
+    .hero__word {
+      display: block;
+    }
+  }
+</style>
