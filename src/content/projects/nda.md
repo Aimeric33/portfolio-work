@@ -2,7 +2,7 @@
 title: "NDA Partners"
 category: "Consulting"
 year: 2025
-order: 3
+order: 4
 url: "https://www.nda-partners.com/"
 summary: "Un site en cohérence avec le positionnement d'un cabinet de conseil tech."
 colors: ["#B9C4C9", "#4F5D66"]

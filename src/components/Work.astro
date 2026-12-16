@@ -1,39 +1,58 @@
 ---
-import { getCollection } from 'astro:content';
-import ProjectVisual from './ProjectVisual.astro';
+import { getCollection } from "astro:content";
+import ProjectVisual from "./ProjectVisual.astro";
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
 <section class="work" id="work" data-work>
   <div class="work__head">
     <span class="label">03. Projets sélectionnés</span>
-    <h2 class="work__title" data-split>Ce que<br />j’ai construit</h2>
+    <h2 class="work__title" data-split>
+      Ce que
+      <br />
+      j’ai construit
+    </h2>
   </div>
 
   <ul class="work__list">
-    {
-      projects.map((p, i) => (
-        <li class="work__item" data-work-item data-index={i}>
-          <a href={`/work/${p.id}/`} class="work__link" data-cursor="Voir">
-            <span class="work__name">{p.data.title}</span>
-            <span class="work__cat"><span class="chip">{p.data.category}</span></span>
-            <span class="label work__year">{p.data.year}</span>
-            <ProjectVisual class="work__thumb" title={p.data.title} colors={p.data.colors} cover={p.data.cover} />
-          </a>
-        </li>
-      ))
-    }
+    {projects.map((p, i) => (
+      <li class="work__item" data-work-item data-index={i}>
+        <a
+          href={p.data.url}
+          target="_blank"
+          class="work__link"
+          data-cursor="Voir"
+        >
+          <span class="work__name">{p.data.title}</span>
+          <span class="work__cat">
+            <span class="chip">{p.data.category}</span>
+          </span>
+          <span class="label work__year">{p.data.year}</span>
+          <ProjectVisual
+            class="work__thumb"
+            title={p.data.title}
+            colors={p.data.colors}
+            cover={p.data.cover}
+          />
+        </a>
+      </li>
+    ))}
   </ul>
 
   <!-- Aperçu qui suit la souris (desktop uniquement) -->
   <div class="work__preview" data-work-preview aria-hidden="true">
     <div class="work__preview-track" data-work-track>
-      {
-        projects.map((p) => (
-          <ProjectVisual class="work__preview-item" title={p.data.title} colors={p.data.colors} cover={p.data.cover} />
-        ))
-      }
+      {projects.map((p) => (
+        <ProjectVisual
+          class="work__preview-item"
+          title={p.data.title}
+          colors={p.data.colors}
+          cover={p.data.cover}
+        />
+      ))}
     </div>
   </div>
 </section>
