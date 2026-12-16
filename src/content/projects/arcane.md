@@ -1,12 +1,12 @@
 ---
-title: "Studio Brume"
-category: "Direction artistique"
+title: "Arcane Stand"
+category: "Services B2B"
 year: 2025
-client: "Studio Brume"
-role: "Direction artistique, identité"
-order: 3
-summary: "Une identité tout en nuances pour un studio de photographie."
-colors: ["#B9C4C9", "#4F5D66"]
+order: 5
+url: "https://www.arcane-stand.fr"
+summary: "Un site inspirant pour un concepteur de stands premium de salons B2B."
+colors: ["#14131A", "#C63DFF"]
+cover: "/images/arcane.png"
 ---
 
 ## Le contexte

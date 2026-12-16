@@ -1,0 +1,113 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="stack" id="stack">
+  <div class="stack__top">
+    <span class="label">04. Stack</span>
+    <span class="label muted">Les bons outils pour chaque projet</span>
+  </div>
+
+  <h2 class="stack__title" data-split>
+    Ce que je maitrise
+  </h2>
+
+  <ul class="stack__list">
+    {
+      site.stack.map((group, i) => (
+        <li class="stack__card" data-reveal-row>
+          <span class="label stack__label">
+            {group.label}
+          </span>
+          <h3 class="stack__name">{group.title}</h3>
+          <p class="stack__text">{group.text}</p>
+          <ul class="stack__tools" aria-label={`Outils : ${group.title}`}>
+            {group.tools.map((tool) => (
+              <li class="stack__tool">{tool}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .stack {
+    padding: clamp(80px, 14vh, 160px) var(--pad);
+  }
+  .stack__top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--pad);
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stack__title {
+    margin: clamp(48px, 9vh, 110px) 0 clamp(56px, 10vh, 120px);
+    font-size: clamp(40px, 6vw, 110px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  .stack__title-alt {
+    color: var(--muted);
+  }
+  .stack__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--pad);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .stack__card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .stack__label {
+    color: var(--muted);
+  }
+  .stack__name {
+    font-size: clamp(26px, 2.6vw, 46px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .stack__text {
+    max-width: 30em;
+    color: var(--muted);
+  }
+  .stack__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .stack__tool {
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 1024px) {
+    .stack__list {
+      grid-template-columns: 1fr;
+      row-gap: 48px;
+    }
+  }
+  @media (max-width: 600px) {
+    .stack__top {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+</style>

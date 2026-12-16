@@ -1,12 +1,12 @@
 ---
-title: "Atlas Running Club"
-category: "Site web"
+title: "Honae Care"
+category: "Santé"
 year: 2025
-client: "Atlas RC"
-role: "Design web, développement"
+url: "https://www.honaecare.com"
 order: 2
-summary: "Un site nerveux pour un club de course urbaine."
-colors: ["#2F5BFF", "#0B1A4A"]
+summary: "Un site pour un centre de fertilité et de ménopause en Belgique."
+colors: ["#F2B33D", "#E2541B"]
+cover: "/images/honae.png"
 ---
 
 ## Le contexte

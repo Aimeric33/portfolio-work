@@ -6,8 +6,9 @@ interface Props {
   colors: [string, string];
   cover?: string;
   class?: string;
+  eager?: boolean;
 }
-const { title, colors, cover, class: className } = Astro.props;
+const { title, colors, cover, class: className, eager = false } = Astro.props;
 const initials = title
   .split(' ')
   .map((w) => w[0])
@@ -18,7 +19,7 @@ const initials = title
 <div class:list={['visual', !cover && 'visual--placeholder', className]} style={`--c1:${colors[0]};--c2:${colors[1]}`}>
   {
     cover ? (
-      <img src={cover} alt={title} loading="lazy" />
+      <img src={cover} alt={title} loading={eager ? 'eager' : 'lazy'} />
     ) : (
       <span class="visual__mark" aria-hidden="true">
         {initials}

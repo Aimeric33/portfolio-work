@@ -1,12 +1,14 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Contact from '../../components/Contact.astro';
-import ProjectVisual from '../../components/ProjectVisual.astro';
-import { site } from '../../data/site';
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Contact from "../../components/Contact.astro";
+import ProjectVisual from "../../components/ProjectVisual.astro";
+import { site } from "../../data/site";
 
 export async function getStaticPaths() {
-  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  const projects = (await getCollection("projects")).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
   return projects.map((project, i) => ({
     params: { slug: project.id },
     props: { project, next: projects[(i + 1) % projects.length] },
@@ -21,36 +23,59 @@ const d = project.data;
 <Base title={`${d.title} — ${site.name}`} description={d.summary}>
   <article class="project">
     <header class="project__head">
-      <a href="/#work" class="label link-line project__back">← Tous les projets</a>
-      <h1 class="project__title" data-split data-split-delay="intro">{d.title}</h1>
+      <a href="/#work" class="label link-line project__back">
+        ← Tous les projets
+      </a>
+      <h1 class="project__title" data-split data-split-delay="intro">
+        {d.title}
+      </h1>
       <dl class="project__meta">
-        <div><dt class="label muted">Catégorie</dt><dd>{d.category}</dd></div>
-        <div><dt class="label muted">Année</dt><dd>{d.year}</dd></div>
         <div>
-          <dt class="label muted">Site</dt>
+          <dt class="label muted">Catégorie</dt>
+          <dd>{d.category}</dd>
+        </div>
+        <div>
+          <dt class="label muted">Année</dt>
+          <dd>{d.year}</dd>
+        </div>
+        <div>
+          <dt class="label muted">Lien</dt>
           <dd>
-            {
-              d.url ? (
-                <a href={d.url} class="link-line" target="_blank" rel="noopener" data-cursor>
-                  {d.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗
-                </a>
-              ) : (
-                <span class="muted">Bientôt en ligne</span>
-              )
-            }
+            {d.url ? (
+              <a
+                href={d.url}
+                class="link-line"
+                target="_blank"
+                rel="noopener"
+                data-cursor
+              >
+                {d.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗
+              </a>
+            ) : (
+              <span>Voir le site</span>
+            )}
           </dd>
         </div>
       </dl>
     </header>
 
-    <div class="project__cover" data-cover>
-      <div class="project__cover-inner" data-cover-inner>
-        <ProjectVisual class="project__visual" title={d.title} colors={d.colors} cover={d.cover} />
-      </div>
-    </div>
-
     <div class="project__body">
-      <p class="project__summary" data-split>{d.summary}</p>
+      <div class="project__lead">
+        <p class="project__summary" data-split>
+          {d.summary}
+        </p>
+        <div class="project__cover" data-cover>
+          <div class="project__cover-inner" data-cover-inner>
+            <ProjectVisual
+              class="project__visual"
+              title={d.title}
+              colors={d.colors}
+              cover={d.cover}
+              eager
+            />
+          </div>
+        </div>
+      </div>
       <div class="project__content">
         <Content />
       </div>
@@ -75,7 +100,7 @@ const d = project.data;
     align-self: flex-start;
   }
   .project__title {
-    font-size: clamp(64px, 13vw, 260px);
+    font-size: clamp(64px, 8vw, 260px);
     font-weight: 500;
     line-height: 0.9;
     letter-spacing: -0.04em;
@@ -93,28 +118,41 @@ const d = project.data;
     font-weight: 500;
   }
   .project__cover {
-    margin-inline: var(--pad);
-    height: 80vh;
     overflow: hidden;
     border-radius: 6px;
   }
-  .project__cover-inner {
-    height: 120%;
-    margin-top: -10%;
-  }
-  :global(.project__visual) {
+  .project__cover :global(.project__visual) {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  /* Image réelle : affichée à sa taille native, jamais agrandie ni recadrée */
+  .project__cover :global(.project__visual:not(.visual--placeholder)) {
+    display: block;
+    aspect-ratio: auto;
+    background: none;
+  }
+  .project__cover :global(.project__visual img) {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
   }
   .project__body {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     column-gap: var(--pad);
     row-gap: 48px;
-    padding: clamp(80px, 14vh, 160px) var(--pad);
+    padding: var(--pad);
+  }
+  .project__lead {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vh, 56px);
   }
   .project__summary {
-    grid-column: 1 / span 6;
     font-size: clamp(28px, 3.2vw, 56px);
     font-weight: 500;
     line-height: 1.02;
@@ -156,12 +194,9 @@ const d = project.data;
     .project__meta {
       grid-template-columns: 1fr;
     }
-    .project__summary,
+    .project__lead,
     .project__content {
       grid-column: 1 / -1;
-    }
-    .project__cover {
-      height: 56vh;
     }
   }
 </style>

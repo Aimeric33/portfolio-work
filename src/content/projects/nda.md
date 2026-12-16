@@ -1,13 +1,12 @@
 ---
-title: "Maison Orée"
-category: "Identité / Site web"
-year: 2026
-url: "https://example.com"
-client: "Maison Orée"
-role: "Direction artistique, design, développement"
-order: 1
-summary: "Une identité solaire pour une maison d'hôtes au bord de l'océan."
-colors: ["#F2B33D", "#E2541B"]
+title: "NDA Partners"
+category: "Consulting"
+year: 2025
+order: 3
+url: "https://www.nda-partners.com/"
+summary: "Un site en cohérence avec le positionnement d'un cabinet de conseil tech."
+colors: ["#B9C4C9", "#4F5D66"]
+cover: "/images/nda.png"
 ---
 
 ## Le contexte

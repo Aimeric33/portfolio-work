@@ -31,9 +31,31 @@ export const site = {
   ],
 
   statement:
-    "Un beau site qui rame ou qui perd ses visiteurs ne sert à rien. J'écris un code propre et durable, avec un œil de designer, pour que chaque interaction soit simple, fluide et agréable.",
+    "J'écris un code propre et durable avec un œil de designer pour un site qui répond aux enjeux business.",
   about:
     "Développeur avec une vraie sensibilité design, je fais le pont entre la maquette et la mise en ligne. Performances, accessibilité, finitions, micro-interactions : je soigne ce qu'on voit autant que ce qu'on ne voit pas, en me mettant toujours à la place des utilisateurs. Je cherche aujourd'hui un CDI dans une équipe qui partage ce souci du détail.",
+
+  // Section « Stack » de la home : 3 cards affichées sur une ligne
+  stack: [
+    {
+      label: 'Front-end',
+      title: 'Interfaces & intégration',
+      text: 'Des interfaces fidèles à la maquette, rapides et accessibles, avec des animations qui servent le propos.',
+      tools: ['HTML / CSS', 'Tailwind', 'JavaScript', 'React', 'Astro', 'GSAP', 'Jquery'],
+    },
+    {
+      label: 'Back-end & contenu',
+      title: 'CMS & données',
+      text: 'Des contenus faciles à mettre à jour pour le client, et des données bien structurées derrière.',
+      tools: ['Webflow', 'Ruby on Rails', 'Webhooks', 'REST / API', 'PostgreSQL'],
+    },
+    {
+      label: 'Outils & mise en ligne',
+      title: 'Qualité & déploiement',
+      text: 'Un code versionné, un build propre et une mise en ligne maîtrisée, du premier commit à la prod.',
+      tools: ['Git', 'IA Générative', 'Figma', 'Jira', 'Cloudflare', 'Supabase'],
+    },
+  ],
 
   email: 'marchauaimeric@gmail.com',
   // Laisse vide ('') pour ne pas afficher de téléphone dans le footer.

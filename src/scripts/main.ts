@@ -400,11 +400,10 @@ function marquee() {
   });
 }
 
-/* Page projet : image qui s'ouvre et parallax */
+/* Page projet : image qui s'ouvre au scroll */
 function projectCover() {
   const cover = q('[data-cover]');
-  const inner = q('[data-cover-inner]');
-  if (!cover || !inner) return;
+  if (!cover) return;
 
   gsap.fromTo(
     cover,
@@ -412,16 +411,7 @@ function projectCover() {
     {
       clipPath: 'inset(0% 0% 0% 0% round 6px)',
       ease: 'none',
-      scrollTrigger: { trigger: cover, start: 'top 95%', end: 'top 25%', scrub: true },
-    },
-  );
-  gsap.fromTo(
-    inner,
-    { yPercent: -8 },
-    {
-      yPercent: 8,
-      ease: 'none',
-      scrollTrigger: { trigger: cover, start: 'top bottom', end: 'bottom top', scrub: true },
+      scrollTrigger: { trigger: cover, start: 'top 95%', end: 'top 45%', scrub: true },
     },
   );
 }

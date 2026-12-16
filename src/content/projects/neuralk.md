@@ -1,12 +1,12 @@
 ---
-title: "Fjord Coffee"
-category: "Identité / Packaging"
-year: 2024
-client: "Fjord Coffee"
-role: "Identité, packaging"
-order: 4
-summary: "Un torréfacteur nordique, des paquets qu'on garde sur l'étagère."
-colors: ["#1F4D3F", "#A7D3B8"]
+title: "Neuralk AI"
+category: "Tech"
+year: 2026
+order: 1
+url: "https://www.neuralk.ai/"
+summary: "Un site futuriste et fluide pour un modèle IA prometteur."
+colors: ["#2F5BFF", "#0B1A4A"]
+cover: "/images/neuralk-ai.png"
 ---
 
 ## Le contexte
